@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRUSTED HAZARD  </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to bottom, #000000, #003300);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background-color: rgba(0, 0, 0, 0.219);
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 0 20px #00ff6a88;
+    }
+
+    .input-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, select {
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .whatsapp-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #25D366;
+      border: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      margin: 0 auto;
+      box-shadow: 0 0 10px #25D366;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .whatsapp-btn img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .alert-box {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .alert-content {
+      background-color: #222;
+      color: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 10px #00ff6a;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        max-width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="input-box">
+    <label> </label>
+    <input type="text" id="phone" maxlength="11" placeholder="أدخل رقم الهاتف">
+  </div>
+
+  <div class="input-box">
+    <label> </label>
+    <input type="number" id="amount" placeholder="أدخل المبلغ">
+  </div>
+
+  <div class="input-box">
+    <label> </label>
+    <select id="network">
+      <option value="">اختر نوع الشبكة</option>
+      <option value="Vodafone">Vodafone</option>
+      <option value="Orange">Orange</option>
+      <option value="Etisalat">Etisalat</option>
+      <option value="WE">WE</option>
+    </select>
+  </div>
+
+  <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="واتساب">
+  </button>
+</div>
+
+<div class="alert-box" onclick="hideAlert()">
+  <div class="alert-content">
+    <p>يرجى ملء جميع البيانات أولاً</p>
+  </div>
+</div>
+
+<script>
+  function sendToWhatsApp() {
+    const phone = document.getElementById("phone").value.trim();
+    const amount = document.getElementById("amount").value.trim();
+    const network = document.getElementById("network").value;
+
+    if (!phone || !amount || !network) {
+      document.querySelector(".alert-box").style.display = "flex";
+      return;
+    }
+
+    // Screenshot
+    html2canvas(document.body).then(canvas => {
+      const link = document.createElement("a");
+      link.download = "screenshot.png";
+      link.href = canvas.toDataURL();
+      link.click();
+
+      // فتح الواتساب للرقم
+      const whatsappNumber = "201003553293"; // ← غيره لرقمك
+      window.location.href = `https://wa.me/${whatsappNumber}`;
+    });
+  }
+
+  function hideAlert() {
+    document.querySelector(".alert-box").style.display = "none";
+  }
+</script>
+
+<!-- مكتبة HTML2Canvas -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+</body>
+</html>
